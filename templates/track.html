@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}<header><h1>Заказ № {{ order.number }}</h1>{% include 'status.html' %}</header>
+<p>Оформлен {{ order.created|date:"d.m.Y в H:i" }}</p>
+<section class="panel peach" data-refresh><h2>{% if order.status == 'cook' and not order.pickup %}Почти готово — скоро передадим курьеру{% else %}{{ order.label }}{% endif %}</h2>
+{% if current %}<div class="progress">{% for step in steps %}<div class="{% if forloop.counter <= current %}reached{% endif %}"><b>{{ forloop.counter }}</b>{{ step }}</div>{% endfor %}</div>{% endif %}</section>
+<div class="split"><section class="panel"><h2>В заказе</h2>{% include 'lines.html' %}</section>
+<section class="panel grey"><h2>{{ order.get_method_display }}</h2>{{ order.address }}<hr><h3>Получатель</h3>{{ order.name }}<p>{{ order.phone }}</p>{{ order.payment.get_state_display }}</section></div>
+{% include 'chat.html' %}<a href="/orders/" class="btn outline">Вернуться к заказам</a>{% endblock %}

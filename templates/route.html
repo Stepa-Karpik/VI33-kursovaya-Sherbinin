@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}<header><h1>Доставка № {{ order.number }}</h1>{% include 'status.html' %}</header>
+<p>{% if order.status == 'road' %}Заказ получен в ресторане · вручение клиенту{% else %}{{ order.label }}{% endif %}</p>
+<div class="split" data-refresh><div>{% include 'map.html' %}<section class="panel peach"><h2>Куда доставить</h2><h3>{{ order.address }}</h3><p>{{ order.comment }}</p><a class="btn" href="tel:{{ order.phone }}">Связаться с клиентом</a></section></div>
+<div><section class="panel"><h2>Информация</h2><small>Получатель</small><b>{{ order.name }}</b><hr><small>Телефон</small>{{ order.phone }}<hr><small>Сумма заказа</small><h2 class="accent">{{ order.total|floatformat:"-2" }} ₽</h2><span class="tag done">{{ order.payment.get_state_display }}</span></section>
+<form method="post" class="panel grey">{% csrf_token %}<h2>Статус доставки</h2>{% include 'status.html' %}
+{% if order.status == 'ready' %}<button name="action" value="road" class="btn wide">Забрал заказ</button>{% elif order.status == 'road' %}<button name="action" value="done" class="btn wide">Заказ доставлен</button>{% else %}<a href="/delivery/" class="btn wide">К доставкам</a>{% endif %}</form></div></div>{% endblock %}

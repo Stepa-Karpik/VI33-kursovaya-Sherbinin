@@ -1,0 +1,1 @@
+<span class="food"><img alt="{{ item.name }}" src="{% if item.image %}{{ item.image.url }}{% elif menu and item.art < 5 %}/static/media/menu{{ item.art }}.png{% elif item.art == 1 %}/static/media/detail.png{% else %}/static/media/dish{{ item.art }}.png{% endif %}"></span>

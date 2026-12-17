@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block title %}Меню · Pizza App{% endblock %}
+{% block content %}<header><h1>Меню</h1>
+<form class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="2.3" fill="none"/><path stroke="currentColor" stroke-width="2.3" d="m15 15 6 6"/></svg><input type="search" name="q" placeholder="Введите блюдо или состав" aria-label="Поиск" value="{{ query }}"></form></header>
+<section class="menu">{% for dish in dishes %}
+<article class="card"><a href="{% url 'dish' dish.pk %}">{% include 'food.html' with item=dish menu=True %}
+<span class="price">{{ dish.price|floatformat:"-2" }} <em>₽</em></span>
+{% include 'rating.html' %}<h2>{{ dish.name }}</h2><p>{{ dish.description }}</p></a>
+<form action="{% url 'add' dish.pk %}" method="post" class="quick">{% csrf_token %}<button aria-label="В корзину · {{ dish.name }}"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M4 8h16l1.5 10a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3Z"/><path d="M8 9V7a4 4 0 1 1 8 0v2" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="var(--a)" stroke-width="2" d="M8 11v2m8-2v2"/></svg></button></form>
+</article>{% empty %}<p>Блюд не найдено. <a class="accent" href="/">Показать всё меню</a></p>{% endfor %}</section>{% endblock %}

@@ -1,0 +1,22 @@
+{% load static %}<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Pizza App{% endblock %}</title>
+<link rel="icon" href="/static/media/avatar.png"><link href="{% static 'app.css' %}" rel="stylesheet">
+<script defer src="{% static 'app.js' %}"></script></head>
+<body class="{% if classic %}classic{% elif register or request.resolver_match.url_name == 'login' %}auth classic{% else %}modern {{ user.role }}{% endif %}">
+{% if not register and request.resolver_match.url_name != 'login' %}
+<aside>
+<a class="identity" href="{% if user.is_authenticated %}{% url 'profile' %}{% else %}{% url 'login' %}{% endif %}">
+<span class="avatar"></span><strong>{{ user.title|default:'Гость' }}</strong>
+<small>{% if user.role == 'admin' %}Управление заказами{% elif user.role == 'courier' %}Мои доставки{% else %}{{ user.email|default:"Войти в аккаунт" }}{% endif %}</small></a>
+<nav>
+{% if user.role == 'admin' %}<a href="{% url 'dashboard' %}" class="{% if nav == 'dashboard' %}on{% endif %}">Обзор</a><a href="{% url 'queue' %}" class="{% if nav == 'queue' %}on{% endif %}">Заказы</a><a href="{% url 'manage' %}" class="{% if nav == 'manage' %}on{% endif %}">Управление меню</a>
+{% elif user.role == 'courier' %}<a href="{% url 'deliveries' %}" class="{% if nav == 'deliveries' %}on{% endif %}">Доставки</a><a href="{% url 'history' %}" class="{% if nav == 'history' %}on{% endif %}">История</a><a href="{% url 'profile' %}" class="{% if nav == 'profile' %}on{% endif %}">Профиль</a>
+{% else %}<a href="{% url 'home' %}" class="{% if nav == 'home' %}on{% endif %}"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="2" width="18" height="20" rx="4" fill="currentColor"/><path d="M7 8h5m-5 4h10M7 16h10" stroke="#9696a5" stroke-width="1.5"/></svg>Меню</a><a href="{% url 'cart' %}" class="{% if nav == 'cart' %}on{% endif %}"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M4 8h16l1.5 10a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3Z"/><path d="M8 9V7a4 4 0 1 1 8 0v2" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="var(--a)" stroke-width="2" d="M8 11v2m8-2v2"/></svg>Корзина<b id="count" {% if not cart_count %}hidden{% endif %}>{{ cart_count }}</b></a>
+{% if user.is_authenticated %}<a href="{% url 'mine' %}" class="{% if nav == 'mine' %}on{% endif %}">Мои заказы</a>{% if not classic %}<a href="{% url 'profile' %}" class="{% if nav == 'profile' %}on{% endif %}">Профиль</a>{% endif %}{% endif %}{% endif %}
+</nav>
+{% if user.is_authenticated %}<form action="{% url 'logout' %}" method="post" class="exit">{% csrf_token %}<button class="btn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v10M7 5a9 9 0 1 0 10 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>Выйти</button></form>
+{% else %}<a class="exit btn" href="{% url 'login' %}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v10M7 5a9 9 0 1 0 10 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>Войти</a>{% endif %}
+</aside>{% endif %}
+<div id="toast" role="status">{% for msg in messages %}<div>{{ msg }}</div>{% endfor %}</div>
+<main>{% block content %}{% endblock %}</main></body></html>

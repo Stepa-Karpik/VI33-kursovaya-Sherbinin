@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}<h1>{% if history %}История доставок{% else %}Мои доставки{% endif %}</h1><p>Заказы, которые назначены вам</p>
+<div class="tabs"><a href="/delivery/" class="on">В работе: {{ active }}</a><a href="/delivery/history/" class="done">Выполнены: {{ done }}</a></div>
+<div class="split couriergrid" data-refresh><div>{% for order in orders %}<section class="panel {% if forloop.first %}peach{% endif %}">{% include 'status.html' %}<h2>Заказ № {{ order.number }}</h2>{{ order.address }}<p>Клиент: {{ order.name }}</p><b>Сумма: {{ order.total|floatformat:"-2" }} ₽</b><br>
+<a class="btn {% if not forloop.first %}soft{% endif %}" href="{% url 'route' order.pk %}">Открыть доставку</a></section>{% empty %}<p>Нет назначенных заказов</p>{% endfor %}</div>
+<div>{% include 'map.html' %}<a href="{% if history %}/delivery/{% else %}/delivery/history/{% endif %}" class="btn soft wide">{% if history %}К доставкам{% else %}Все завершённые доставки{% endif %}</a></div></div>{% endblock %}

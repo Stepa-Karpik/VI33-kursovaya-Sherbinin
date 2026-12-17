@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block content %}
+<header><h1>Заказ № {{ order.number }}</h1>{% include 'status.html' %}</header>
+<p>{{ order.created|date:"d.m.Y, H:i" }} · {{ order.get_method_display }} · {{ order.payment.get_state_display }}</p>
+<div class="split"><section class="panel"><h2>Состав заказа</h2>{% include 'lines.html' %}</section>
+<div><section class="panel peach"><h2>Клиент и адрес</h2><b>{{ order.name }}</b><p>{{ order.phone }}</p>{{ order.address }}<p>{{ order.comment }}</p></section>
+{% if not order.pickup %}<section class="panel grey"><h2>Курьер</h2><p>{{ order.delivery.courier.title|default:'Пока не назначен' }}</p>
+{% if not order.closed and order.status != 'road' %}<form method="post">{% csrf_token %}<select name="courier" required><option value="">Выбрать курьера</option>{% for c in couriers %}<option value="{{ c.pk }}">{{ c.title }}</option>{% endfor %}</select>
+<button class="btn wide" name="action" value="assign">Назначить курьера</button></form>{% endif %}</section>{% endif %}</div></div>
+<form method="post" class="actions">{% csrf_token %}
+{% if order.status == 'new' %}<button class="btn" name="action" value="cook">Начать приготовление</button>
+{% elif order.status == 'cook' %}<button class="btn" name="action" value="ready">Заказ готов</button>
+{% elif order.status == 'ready' and order.pickup %}<button class="btn" name="action" value="done">Выдать заказ</button>{% endif %}
+{% if not order.closed and order.status != 'road' %}<button class="btn soft" name="action" value="cancel">Отменить заказ</button>{% endif %}</form>
+{% include 'chat.html' %}<details class="panel"><summary>История заказа</summary>{% for ev in order.events.all %}<p>{{ ev.created|date:"d.m H:i" }} · {{ ev.action }}</p>{% endfor %}</details>{% endblock %}

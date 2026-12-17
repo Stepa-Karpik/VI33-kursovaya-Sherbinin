@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}<h1>Управление меню</h1><p>Редактируйте блюда, цены и наличие</p>
+<form class="toolbar"><input type="search" name="q" value="{{ query }}" placeholder="Поиск по названию"><input type="hidden" name="category" value="{{ selected }}"><a class="btn" href="{% url 'new' %}">+ Добавить блюдо</a></form>
+<div class="tabs"><a class="{% if not selected %}on{% endif %}" href="?q={{ query|urlencode }}">Все блюда</a>
+{% for key,label in categories %}<a class="{% if key == selected %}on{% endif %}" href="?category={{ key }}&q={{ query|urlencode }}">{{ label }}</a>{% endfor %}</div>
+<div class="products">{% for item in dishes %}<a href="{% url 'edit' item.pk %}" class="panel">{% include 'food.html' %}
+<h3>{{ item.name }}</h3><span class="tag {% if item.available %}done{% endif %}">{{ item.available|yesno:"В меню,Скрыто" }}</span><b class="accent">{{ item.price|floatformat:"-2" }} ₽</b><small>Изменить →</small></a>{% empty %}Блюд не найдено{% endfor %}</div>{% endblock %}

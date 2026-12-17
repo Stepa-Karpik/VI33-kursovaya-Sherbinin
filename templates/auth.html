@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block title %}{% if register %}Регистрация{% else %}Вход{% endif %}{% endblock %}
+{% block content %}<div class="brand"><div></div></div>
+<form method="post" class="authbox">{% csrf_token %}<input type="hidden" name="next" value="{{ target }}">
+<h1>{% if register %}Регистрация{% else %}Вход{% endif %}</h1>
+<label>Ваш email<input type="email" placeholder="Email" name="email" autocomplete="email" value="{{ email }}" required maxlength="254"></label>
+<label>Ваш пароль<input type="password" placeholder="Пароль" name="password" required maxlength="128" {% if register %}minlength="8" title="От 8 символов, латинские буквы и цифры" autocomplete="new-password"{% else %}autocomplete="current-password"{% endif %}></label>
+{% if register %}<label>Повторите пароль<input type="password" placeholder="Пароль ещё раз" name="confirm" required autocomplete="new-password"></label>
+<label>Ваше имя<input name="name" placeholder="Имя" value="{{ request.POST.name }}" maxlength="60" required></label>{% endif %}
+<button class="btn big">{% if register %}Зарегистрироваться{% else %}Вход{% endif %}</button>
+<div class="under">{% if register %}Есть аккаунт?<br><a href="/login/?next={{ target|urlencode }}">Войти</a>{% else %}Нет аккаунта?<br><a href="/register/?next={{ target|urlencode }}">Зарегистрироваться</a>{% endif %}</div></form>{% endblock %}

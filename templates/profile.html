@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block content %}<h1>Личный кабинет</h1><p>Контактные данные и адреса для быстрой доставки</p>
+<form class="split" method="post">{% csrf_token %}
+<section class="panel"><div class="line"><span class="avatar"></span><div><h2>{{ user.title }}</h2><small>{{ user.get_role_display }} с {{ user.date_joined|date:"d.m.Y" }}</small></div></div>
+<div class="pair"><label>Имя<input name="first_name" required value="{{ data.first_name }}" maxlength="60"></label>
+<label>Фамилия<input name="last_name" value="{{ data.last_name }}" maxlength="60"></label></div>
+<label>Почта<input type="email" name="email" required value="{{ data.email }}"></label>
+<label>Телефон<input name="phone" type="tel" value="{{ data.phone }}"></label>
+<button class="btn">Сохранить</button></section>
+<div><section class="panel peach"><h2>Мои адреса</h2><label><span class="accent">Дом</span><textarea rows="3" name="address" id="homeaddr" maxlength="250">{{ data.address }}</textarea></label>
+<button type="button" class="btn soft wide" id="changeaddr">Изменить адрес</button></section>
+{% if user.role == 'client' %}<a class="panel" href="/orders/"><h2>Ваши заказы</h2><span class="food"><img src="/static/media/dish3.png" alt=""></span><p>Заказов за всё время · {{ user.orders.count }}</p><small>Спасибо, что выбираете нас!</small></a>{% else %}<a class="btn" href="/">Вернуться</a>{% endif %}</div></form>{% endblock %}

@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}<h1>Панель администратора</h1><p>Добрый день! Вот что происходит с заказами сегодня</p>
+<div class="stats" data-refresh><a href="/admin/orders/?status=new"><b>{{ new }}</b>Новых заказов</a><a href="/admin/orders/?status=cook"><b>{{ cook }}</b>Готовятся сейчас</a><a href="/admin/orders/?status=road"><b>{{ road }}</b>Переданы курьерам</a></div>
+<div class="split"><section class="panel"><h2>Последние заказы</h2>{% for order in orders %}<a class="latest" href="{% url 'process' order.pk %}"><div><b>{{ order.number }}</b><small>{{ order.name }}</small></div>{% include 'status.html' %}<b>{{ order.total|floatformat:"-2" }} ₽</b></a>{% endfor %}</section>
+<div class="panel grey"><h2>Заказы по дням</h2><div class="chart">{% for day,count,height in bars %}<div title="{{ day }} · {{ count }}"><span style="height:{{ height }}%"></span>{{ day|date:"D" }}</div>{% endfor %}</div><small>По количеству заказов</small></div></div>
+<a class="btn" href="/admin/orders/">Открыть список заказов</a>{% endblock %}

@@ -1,0 +1,3 @@
+{% for item in order.lines.all %}<div class="line">{% include 'food.html' %}<div><b>{{ item.name }}</b><small>{{ item.category }}, {{ item.quantity }} шт.</small></div><strong>{{ item.amount|floatformat:"-2" }} ₽</strong></div>{% endfor %}
+<hr>{% if order.discount %}<div class="row">Скидка<b>−{{ order.discount|floatformat:"-2" }} ₽</b></div>{% endif %}
+<div class="row">Доставка<b>{{ order.shipping }} ₽</b></div><h3 class="row">Итого <b>{{ order.total|floatformat:"-2" }} ₽</b></h3>

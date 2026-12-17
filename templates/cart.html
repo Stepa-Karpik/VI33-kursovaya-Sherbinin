@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block title %}Корзина{% endblock %}
+{% block content %}<h1>Корзина</h1><div class="basket">
+{% for r in items %}<div class="cartrow"><a href="{% url 'dish' r.dish.pk %}">{% include 'food.html' with item=r.dish %}</a>
+<div><strong>{{ r.dish.name }}</strong><p class="accent">{{ r.subtotal|floatformat:"-2" }} ₽</p></div>
+<form action="{% url 'change' r.dish.pk %}" method="post">{% csrf_token %}<button name="action" value="minus" aria-label="Уменьшить">−</button>{{ r.quantity|stringformat:"02d" }}<button name="action" value="add" aria-label="Увеличить">+</button><button name="action" value="remove" aria-label="Удалить">×</button></form></div>
+{% empty %}<p>В корзине пока пусто.</p><a class="btn" href="/">В меню</a>{% endfor %}
+{% if items %}<form class="promo" method="post" action="{% url 'promo' %}">{% csrf_token %}<input name="code" placeholder="Промокод" aria-label="Промокод"><button class="btn">{% if discount %}Убрать скидку{% else %}Применить{% endif %}</button></form>
+<div class="row">Итог <span>{{ subtotal|floatformat:"-2" }} ₽</span></div>
+{% if discount %}<div class="row">Скидка<span>−{{ discount|floatformat:"-2" }} ₽</span></div>{% endif %}
+<div class="row">Доставка <span>{{ shipping }} ₽</span></div>
+<div class="row">Итог ({{ cart_count }})<span>{{ total|floatformat:"-2" }} ₽</span></div>
+<a class="btn big" href="{% url 'checkout' %}">Оформить</a>{% endif %}</div>{% endblock %}

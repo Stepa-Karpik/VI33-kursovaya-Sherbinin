@@ -1,0 +1,12 @@
+.venv/
+.local/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+node_modules/
+.ruff_cache/
+*.zip
+test-results/
+assets-built/
+static/media/art*.jpg

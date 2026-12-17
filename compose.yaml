@@ -1,0 +1,42 @@
+x-defaults: &defaults
+  restart: unless-stopped
+  logging:
+    options:
+      max-size: "10m"
+      max-file: "3"
+services:
+  db:
+    <<: *defaults
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: owner
+      POSTGRES_DB: pizza
+      POSTGRES_PASSWORD: ${OWNER_PASS:?}
+      APP_PASS: ${APP_PASS:?}
+    volumes:
+      - pg:/var/lib/postgresql/data
+      - ./init.sh:/docker-entrypoint-initdb.d/init.sh:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "owner", "-d", "pizza"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  web:
+    <<: *defaults
+    build: .
+    volumes:
+      - private:/app/.local
+    ports:
+      - "127.0.0.1:18056:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      POSTGRES_PASSWORD: ${APP_PASS:?}
+      DB_HOST: db
+      DB_PORT: 5432
+      DJANGO_HOST: sherbinin.karpovprod.ru
+      DJANGO_SECRET_KEY: ${APP_KEY:?}
+volumes:
+  pg:
+  private:

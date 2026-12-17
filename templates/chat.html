@@ -1,0 +1,3 @@
+<details class="panel" {% if order.messages.exists %}open{% endif %}><summary>{% if user.role == 'admin' %}Сообщения клиента{% else %}Написать в поддержку{% endif %}</summary>
+{% for msg in order.messages.all %}<p><b>{{ msg.author.title }} · {{ msg.created|date:"H:i" }}</b><br>{{ msg.body }}</p>{% endfor %}
+<form method="post" action="{% url 'chat' order.pk %}">{% csrf_token %}<label>Сообщение<textarea name="body" maxlength="500" required></textarea></label><button class="btn">Отправить</button></form></details>

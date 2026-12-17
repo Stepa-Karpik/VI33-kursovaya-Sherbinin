@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block content %}<h1>{% if dish.pk %}Редактирование{% else %}Добавление{% endif %} блюда</h1><p>{{ dish.name|default:"Новое блюдо" }} · Карточка блюда</p>
+<form method="post" enctype="multipart/form-data" class="split even">{% csrf_token %}
+<section class="panel peach"><h2>Фото блюда</h2>{% include 'food.html' with item=dish %}
+<label class="btn wide soft">Изменить фото<input type="file" name="image" id="photo" accept="image/png,image/jpeg" hidden></label>
+<p>Лучше использовать фото без надписей</p><small>Рекомендуемый формат — JPG или PNG</small></section>
+<div><section class="panel"><label>Название {{ form.name }}</label><label>Цена {{ form.price }}</label><label>Категория {{ form.category }}</label>
+<label>Состав блюда<textarea rows="3" name="description" required maxlength="600">{{ form.description.value|default:'' }}</textarea></label>
+<label class="check">{{ form.available }} Доступно для заказа</label></section><button class="btn">Сохранить блюдо</button> <a class="btn soft" href="/admin/menu/">Отмена</a></div></form>{% endblock %}

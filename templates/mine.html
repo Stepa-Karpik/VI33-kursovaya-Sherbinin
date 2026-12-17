@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block content %}<h1>Мои заказы</h1><p>Здесь собраны ваши покупки и их статусы</p>
+<div class="tabs"><a class="on" href="#active">Активные {{ active|length }}</a><a href="#history">История {{ history|length }}</a></div>
+<div id="active">{% for order in active %}<article class="panel peach featured">{% include 'food.html' with item=order.first %}<div>
+{% include 'status.html' %}<h2>Заказ № {{ order.number }}</h2><p>{{ order.created|date:"d.m, H:i" }}　•　Позиций {{ order.quantity }}</p>
+<p>{% if order.pickup %}Самовывоз{% else %}Курьер будет примерно через 25–35 минут{% endif %}</p>
+<a class="btn" href="{% url 'track' order.pk %}">Следить за заказом</a></div></article>{% empty %}<p>Активных заказов нет. <a href="/" class="accent">Перейти в меню</a></p>{% endfor %}</div>
+<h2 id="history">Ранее заказывали</h2>
+{% for order in history %}<a class="line past" href="{% url 'track' order.pk %}">{% include 'food.html' with item=order.first %}<div><b>Заказ № {{ order.number }} · {{ order.created|date:"j E" }} · Позиций {{ order.quantity }}</b><small>{{ order.label }}</small></div><strong>{{ order.total|floatformat:"-2" }} ₽</strong></a>{% empty %}<p>Здесь появятся завершённые заказы.</p>{% endfor %}{% endblock %}

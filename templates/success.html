@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<div class="success"><img src="/static/media/success.png" alt="Пицца"><p>Ваш заказ успешно<br>оформлен!</p><a class="btn big" href="/">Сделать новый</a><a href="{% url 'track' order.pk %}">Следить за заказом № {{ order.number }}</a></div>{% endblock %}

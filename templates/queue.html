@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}<h1>Все заказы</h1><p>Просмотр и обработка заказов клиентов</p>
+<form class="toolbar"><input name="q" value="{{ query }}" placeholder="Найти по номеру или клиенту" type="search"><input type="hidden" name="status" value="{{ status }}"><button class="btn">Обновить список</button></form>
+<div class="tabs"><a class="{% if not status %}on{% endif %}" href="?q={{ query|urlencode }}">Все</a>
+{% for key,label in filters %}<a class="{% if key == status %}on{% endif %}" href="?status={{ key }}&q={{ query|urlencode }}">{{ label }}</a>{% endfor %}</div>
+<section class="panel table" data-refresh><div class="columns"><b>Заказ / Клиент</b><b>Время</b><b>Сумма</b><b>Статус</b></div>
+{% for order in orders %}<a class="columns" href="{% url 'process' order.pk %}"><div class="line">{% include 'food.html' with item=order.first %}<div><b>№ {{ order.number }} {% if order.messages.exists %}✉{% endif %}</b><small>{{ order.name }}</small></div></div>
+<span>{{ order.created|date:"H:i" }}</span><b>{{ order.total|floatformat:"-2" }} ₽</b>{% include 'status.html' %}</a>{% empty %}<p>Заказов не найдено</p>{% endfor %}</section>{% endblock %}

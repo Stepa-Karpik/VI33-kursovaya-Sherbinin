@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block title %}{{ dish.name }}{% endblock %}
+{% block content %}<header><a href="/" class="back" aria-label="Меню">‹</a><h1>{{ dish.name }}</h1><form action="{% url 'add' dish.pk %}" method="post">{% csrf_token %}<button class="btn"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M4 8h16l1.5 10a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3Z"/><path d="M8 9V7a4 4 0 1 1 8 0v2" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="var(--a)" stroke-width="2" d="M8 11v2m8-2v2"/></svg>В корзину</button></form></header>
+<div class="detail">{% include 'food.html' with item=dish %}
+<div><div class="row">Цена <span>{{ dish.price|floatformat:"-2" }} ₽</span></div>
+<div class="row">Рейтинг {% include 'rating.html' %}</div><h4>Состав:</h4><ul>{% for s in dish.ingredients %}<li>{{ s }}</li>{% endfor %}</ul></div></div>{% endblock %}

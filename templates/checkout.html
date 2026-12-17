@@ -1,0 +1,26 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Оформление заказа</h1><p>Остался последний шаг — проверьте данные</p>
+<div class="tabs steps"><a class="done" href="/cart/">Корзина</a><span class="on">Оформление</span><span>Готово</span></div>
+<form method="post" class="split" id="checkout">{% csrf_token %}
+<input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="stamp" value="{{ stamp }}">
+<section class="panel"><h2>Как получить заказ?</h2>
+<div class="options"><label><input type="radio" name="method" value="delivery" {% if data.method != 'pickup' %}checked{% endif %}><span>Доставка</span></label>
+<label><input type="radio" name="method" value="pickup" {% if data.method == 'pickup' %}checked{% endif %}><span>Самовывоз</span></label></div>
+<div class="pair"><label>Имя<input name="name" required value="{{ data.name }}" maxlength="60"></label><label>Телефон<input name="phone" type="tel" placeholder="+7 (900) 000-00-00" value="{{ data.phone }}" required maxlength="24"></label></div>
+<label id="address">Адрес доставки<input name="address" value="{{ data.address }}" maxlength="250"></label>
+<label>Комментарий для курьера<input name="comment" value="{{ data.comment }}" placeholder="Например: позвонить за 5 минут" maxlength="500"></label>
+<h3>Способ оплаты</h3><div class="options payment">
+<label><input type="radio" name="kind" value="online" {% if data.kind != 'receipt' %}checked{% endif %}><span>Картой онлайн</span></label>
+<label><input type="radio" name="kind" value="receipt" {% if data.kind == 'receipt' %}checked{% endif %}><span>При получении</span></label></div>
+</section>
+<section class="panel peach"><h2>Ваш заказ</h2>
+{% for r in items %}<div class="line">{% include 'food.html' with item=r.dish %}<div><b>{{ r.dish.name }}{% if r.quantity > 1 %} × {{ r.quantity }}{% endif %}</b><strong class="accent">{{ r.subtotal|floatformat:"-2" }} ₽</strong></div></div>{% endfor %}
+<hr><div class="row">Блюда <b>{{ subtotal|floatformat:"-2" }} ₽</b></div>
+{% if discount %}<div class="row">Скидка<b>−{{ discount|floatformat:"-2" }} ₽</b></div>{% endif %}
+<div class="row">Доставка<b id="fee" data-fee="{{ shipping }}"></b></div><hr>
+<h2 class="row">Итого <b class="sum" data-base="{{ base|floatformat:'-2' }}" data-total="{{ total|floatformat:'-2' }}">{{ total|floatformat:"-2" }} ₽</b></h2>
+<button class="btn wide">Подтвердить</button></section>
+<dialog><h2>Оплата заказа</h2><p>Тестовый платёж без списания денег.</p>
+<button class="btn" name="payment" value="confirm">Оплатить <span class="sum"></span></button>
+<button class="btn soft" name="payment" value="reject">Отклонить</button>
+<button type="button" class="btn outline" id="close">Назад</button></dialog></form>{% endblock %}
